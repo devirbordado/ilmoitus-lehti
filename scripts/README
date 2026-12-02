@@ -1,0 +1,54 @@
+# Scripts
+
+[![Python](https://img.shields.io/badge/Python-3.8%2B-blue)](https://www.python.org/)
+
+This folder contains the Python scripts used to automate the data collection and verification for the Ilmoitus Lehti project.
+*Esta pasta contém os scripts em Python usados para automatizar a coleta e verificação de dados do projeto Ilmoitus Lehti.*
+
+---
+
+## Available Scripts / Scripts Disponíveis
+
+### `verificar_periodicos.py` (v0.1)
+**What it does / O que faz:**
+Visits each journal listed in the mapping spreadsheet to check if it uses OJS (and which version), if the OAI-PMH interface is active, its ISSN, the publication date of the latest article, articles published in the last 12 months, and news that mention calls for submission.
+*Visita cada revista listada na planilha de mapeamento para verificar se usa OJS (e qual versão), se a interface OAI-PMH está ativa, seu ISSN, a data de publicação do último artigo, artigos publicados nos últimos 12 meses e notícias que mencionam chamadas para submissão.*
+
+**Methodological note / Nota metodológica:**
+The script uses the publication date (`dc:date` from OAI) rather than the OAI *datestamp* to determine the last article date.
+*O script usa a data de publicação (`dc:date` do OAI) em vez do *datestamp* do OAI para determinar a data do último artigo.*
+
+---
+
+## How to run / Como executar
+
+### 1. Requirements / Requisitos
+You need Python 3.8 or higher installed. It is recommended to use a virtual environment.
+*Você precisa do Python 3.8 ou superior instalado. É recomendado usar um ambiente virtual.*
+
+```bash
+# Create and activate a virtual environment (Windows) / Criar e ativar um ambiente virtual (Windows)
+python -m venv venv
+venv\Scripts\activate
+
+# Install dependencies / Instalar dependências
+pip install -r requirements.txt
+
+### 2. Input Data / Dados de Entrada
+The script reads the mapping spreadsheet located in the database/ folder. Ensure the spreadsheet matches the expected format (journals tab with the correct columns).
+*O script lê a planilha de mapeamento localizada na pasta database/. Certifique-se de que a planilha corresponda ao formato esperado (aba de periódicos com as colunas corretas).*
+
+### 3. Execution / Execução
+Run the script from the root of the repository:
+*Execute o script a partir da raiz do repositório:*
+
+```bash
+python scripts/verificar_periodicos.py
+
+### 4. Output Data / Dados de Saída
+The script generates a report with the verification results.
+*O script gera um relatório com os resultados da verificação.*
+
+### Notes / Notas
+This is a v0.1 pilot. The primary target is the UFPR portal journals.
+*Este é um piloto v0.1.*
